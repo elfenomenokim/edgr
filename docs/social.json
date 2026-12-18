@@ -1,0 +1,15 @@
+{
+  "name": "edgr",
+  "sentence": "A command-line reader for SEC filings and financial statements with source accessions.",
+  "tag": "RUST · SEC EDGAR",
+  "terminal": [
+    "$ edgr map AAPL --fields ticker,cik,status",
+    "{\"ticker\":\"AAPL\",\"status\":\"ok\",",
+    " \"cik\":\"0000320193\",\"ok\":true}"
+  ],
+  "flow": [
+    "Resolve a ticker or CIK",
+    "Read the filing or a statement",
+    "Check the source accession"
+  ]
+}

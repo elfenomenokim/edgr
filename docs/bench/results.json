@@ -1,0 +1,1208 @@
+{
+  "date": "2026-12-17",
+  "host": "Apple M5 Pro, macOS, shared host",
+  "accuracy": {
+    "command": "python3 tools/score.py KEY --details",
+    "key_sha256": "e226257e5eecda31bdad993ec288a024a51dbcbc2bc866877baa3a5073e46269",
+    "key_parser": "edgartools-6.6.0/3",
+    "filings": 72,
+    "financial_histories": 25,
+    "edgr": {
+      "sections": {
+        "correct": 332,
+        "wrong": 12,
+        "missing": 0
+      },
+      "retained_pointer_sentences": {
+        "correct": 334,
+        "wrong": 10,
+        "missing": 0
+      },
+      "references": {
+        "correct": 32,
+        "wrong": 0,
+        "missing": 0
+      },
+      "figures": {
+        "correct": 938,
+        "wrong": 0,
+        "missing": 0
+      }
+    },
+    "edgartools_6_6_adapter": {
+      "sections": {
+        "correct": 259,
+        "wrong": 77,
+        "missing": 8
+      },
+      "references": {
+        "correct": 0,
+        "wrong": 32,
+        "missing": 0
+      }
+    },
+    "corrected_python_reader": {
+      "sections": {
+        "correct": 344,
+        "wrong": 0,
+        "missing": 0
+      },
+      "references": {
+        "correct": 32,
+        "wrong": 0,
+        "missing": 0
+      }
+    },
+    "comparison": "Offline extraction from identical accessions; both Python variants use the same status classifier. Corrected output uses the existing heading and reference logic. Six unchanged accessions use the earlier heading-only replay. Figure counts compare edgr directly to the answer key, not to a second live financial reader.",
+    "mismatches": "Original reference sentences versus followed text (PGR, ETN); table separators and length (C, WFC, T, EMR); running footers (XOM); boundary differences (COST, MSFT, CI).",
+    "earlier_key": {
+      "key_sha256": "6ea7bac246301bfb2742a3e8ce0c9aee0bc46e39d289da3578029ba669ff11c5",
+      "filings": 60,
+      "edgr": {
+        "sections": {
+          "correct": 263,
+          "wrong": 21,
+          "missing": 0
+        },
+        "retained_pointer_sentences": {
+          "correct": 275,
+          "wrong": 9,
+          "missing": 0
+        }
+      },
+      "edgartools_6_6_adapter": {
+        "correct": 230,
+        "wrong": 46,
+        "missing": 8
+      },
+      "corrected_python_reader": {
+        "correct": 284,
+        "wrong": 0,
+        "missing": 0
+      }
+    }
+  },
+  "independent_read": {
+    "tickers": [
+      "AEE",
+      "AES",
+      "AFL",
+      "AIZ",
+      "AKAM",
+      "ALGN",
+      "ALLE",
+      "AME",
+      "AOS",
+      "APD",
+      "APTV",
+      "ARE",
+      "ATO",
+      "AVY",
+      "AWK",
+      "BBY",
+      "CAG",
+      "GIS",
+      "HRL",
+      "LNT",
+      "POOL",
+      "SO",
+      "SPGI",
+      "STX",
+      "SYK",
+      "TAP",
+      "TJX",
+      "TMO",
+      "TMUS",
+      "TT",
+      "TXN",
+      "UBER",
+      "UNH",
+      "UNP",
+      "UPS",
+      "V",
+      "VRTX",
+      "VZ",
+      "WDC",
+      "WELL"
+    ],
+    "form": "10-K",
+    "items": [
+      "1",
+      "1A",
+      "7",
+      "7A",
+      "8"
+    ],
+    "scope": "Reviewed start and end samples, not a second answer key. This pass exposed statement lists (ALLE, TT), a misplaced combined discussion (SO) and a short pointer (LNT). Rechecked those cases after changes."
+  },
+  "timing": {
+    "method": "Three separate process runs per cached accession per reader. /usr/bin/time -l real and peak resident bytes. Parse timer excludes startup; the Python command's parser includes its isolated worker launch. Raw HTML cached, derived section cache bypassed. Development builds; later reference changes were not re-timed. Pre-run CPU is the sum of ps percentages across cores. No idle interval was available. Do not interpret these as idle-machine timings.",
+    "samples": [
+      {
+        "pre_cpu": 392.9,
+        "run": 1,
+        "tool": "rust",
+        "filing": "AAPL 10-K",
+        "accession": "0000320193-26-000026",
+        "bytes": 1650113,
+        "parse_ms": 86.81,
+        "total_ms": 160,
+        "rss": 25149440
+      },
+      {
+        "pre_cpu": 535.6,
+        "run": 1,
+        "tool": "library",
+        "filing": "AAPL 10-K",
+        "accession": "0000320193-26-000026",
+        "bytes": 1650113,
+        "parse_ms": 36161.19,
+        "total_ms": 37570,
+        "rss": 175128576
+      },
+      {
+        "pre_cpu": 507.2,
+        "run": 1,
+        "tool": "python",
+        "filing": "AAPL 10-K",
+        "accession": "0000320193-26-000026",
+        "bytes": 1650113,
+        "parse_ms": 29050.52,
+        "total_ms": 30050,
+        "rss": 177848320
+      },
+      {
+        "pre_cpu": 504.7,
+        "run": 2,
+        "tool": "rust",
+        "filing": "AAPL 10-K",
+        "accession": "0000320193-26-000026",
+        "bytes": 1650113,
+        "parse_ms": 137.55,
+        "total_ms": 220,
+        "rss": 24903680
+      },
+      {
+        "pre_cpu": 486.6,
+        "run": 2,
+        "tool": "library",
+        "filing": "AAPL 10-K",
+        "accession": "0000320193-26-000026",
+        "bytes": 1650113,
+        "parse_ms": 16295.79,
+        "total_ms": 18830,
+        "rss": 178601984
+      },
+      {
+        "pre_cpu": 432.8,
+        "run": 2,
+        "tool": "python",
+        "filing": "AAPL 10-K",
+        "accession": "0000320193-26-000026",
+        "bytes": 1650113,
+        "parse_ms": 16023.54,
+        "total_ms": 17990,
+        "rss": 175751168
+      },
+      {
+        "pre_cpu": 486.9,
+        "run": 3,
+        "tool": "rust",
+        "filing": "AAPL 10-K",
+        "accession": "0000320193-26-000026",
+        "bytes": 1650113,
+        "parse_ms": 59.09,
+        "total_ms": 180,
+        "rss": 24690688
+      },
+      {
+        "pre_cpu": 492.8,
+        "run": 3,
+        "tool": "library",
+        "filing": "AAPL 10-K",
+        "accession": "0000320193-26-000026",
+        "bytes": 1650113,
+        "parse_ms": 9647.97,
+        "total_ms": 10530,
+        "rss": 174948352
+      },
+      {
+        "pre_cpu": 441.2,
+        "run": 3,
+        "tool": "python",
+        "filing": "AAPL 10-K",
+        "accession": "0000320193-26-000026",
+        "bytes": 1650113,
+        "parse_ms": 13972.22,
+        "total_ms": 14750,
+        "rss": 181141504
+      },
+      {
+        "pre_cpu": 467.1,
+        "run": 1,
+        "tool": "rust",
+        "filing": "MSFT 10-K",
+        "accession": "0001193125-26-323660",
+        "bytes": 8585611,
+        "parse_ms": 86.23,
+        "total_ms": 150,
+        "rss": 32571392
+      },
+      {
+        "pre_cpu": 446.5,
+        "run": 1,
+        "tool": "library",
+        "filing": "MSFT 10-K",
+        "accession": "0001193125-26-323660",
+        "bytes": 8585611,
+        "parse_ms": 30295.03,
+        "total_ms": 31130,
+        "rss": 280494080
+      },
+      {
+        "pre_cpu": 493.3,
+        "run": 1,
+        "tool": "python",
+        "filing": "MSFT 10-K",
+        "accession": "0001193125-26-323660",
+        "bytes": 8585611,
+        "parse_ms": 25800.1,
+        "total_ms": 27620,
+        "rss": 281427968
+      },
+      {
+        "pre_cpu": 562.6,
+        "run": 2,
+        "tool": "rust",
+        "filing": "MSFT 10-K",
+        "accession": "0001193125-26-323660",
+        "bytes": 8585611,
+        "parse_ms": 97.91,
+        "total_ms": 190,
+        "rss": 32571392
+      },
+      {
+        "pre_cpu": 508.2,
+        "run": 2,
+        "tool": "library",
+        "filing": "MSFT 10-K",
+        "accession": "0001193125-26-323660",
+        "bytes": 8585611,
+        "parse_ms": 23157.25,
+        "total_ms": 23700,
+        "rss": 283082752
+      },
+      {
+        "pre_cpu": 548,
+        "run": 2,
+        "tool": "python",
+        "filing": "MSFT 10-K",
+        "accession": "0001193125-26-323660",
+        "bytes": 8585611,
+        "parse_ms": 32575,
+        "total_ms": 33720,
+        "rss": 283803648
+      },
+      {
+        "pre_cpu": 505.7,
+        "run": 3,
+        "tool": "rust",
+        "filing": "MSFT 10-K",
+        "accession": "0001193125-26-323660",
+        "bytes": 8585611,
+        "parse_ms": 321.46,
+        "total_ms": 380,
+        "rss": 32489472
+      },
+      {
+        "pre_cpu": 483.7,
+        "run": 3,
+        "tool": "library",
+        "filing": "MSFT 10-K",
+        "accession": "0001193125-26-323660",
+        "bytes": 8585611,
+        "parse_ms": 34535.21,
+        "total_ms": 35520,
+        "rss": 280461312
+      },
+      {
+        "pre_cpu": 500.2,
+        "run": 3,
+        "tool": "python",
+        "filing": "MSFT 10-K",
+        "accession": "0001193125-26-323660",
+        "bytes": 8585611,
+        "parse_ms": 33803.28,
+        "total_ms": 34520,
+        "rss": 281067520
+      },
+      {
+        "pre_cpu": 434.4,
+        "run": 1,
+        "tool": "rust",
+        "filing": "AAPL 10-Q",
+        "accession": "0000320193-26-000020",
+        "bytes": 1018320,
+        "parse_ms": 87.99,
+        "total_ms": 240,
+        "rss": 24297472
+      },
+      {
+        "pre_cpu": 524.6,
+        "run": 1,
+        "tool": "library",
+        "filing": "AAPL 10-Q",
+        "accession": "0000320193-26-000020",
+        "bytes": 1018320,
+        "parse_ms": 7657.97,
+        "total_ms": 8690,
+        "rss": 145981440
+      },
+      {
+        "pre_cpu": 454.1,
+        "run": 1,
+        "tool": "python",
+        "filing": "AAPL 10-Q",
+        "accession": "0000320193-26-000020",
+        "bytes": 1018320,
+        "parse_ms": 8601.27,
+        "total_ms": 10010,
+        "rss": 146685952
+      },
+      {
+        "pre_cpu": 512.4,
+        "run": 2,
+        "tool": "rust",
+        "filing": "AAPL 10-Q",
+        "accession": "0000320193-26-000020",
+        "bytes": 1018320,
+        "parse_ms": 84.75,
+        "total_ms": 190,
+        "rss": 24264704
+      },
+      {
+        "pre_cpu": 481.4,
+        "run": 2,
+        "tool": "library",
+        "filing": "AAPL 10-Q",
+        "accession": "0000320193-26-000020",
+        "bytes": 1018320,
+        "parse_ms": 5802.51,
+        "total_ms": 6140,
+        "rss": 145850368
+      },
+      {
+        "pre_cpu": 498.2,
+        "run": 2,
+        "tool": "python",
+        "filing": "AAPL 10-Q",
+        "accession": "0000320193-26-000020",
+        "bytes": 1018320,
+        "parse_ms": 4948.81,
+        "total_ms": 5430,
+        "rss": 146423808
+      },
+      {
+        "pre_cpu": 532.6,
+        "run": 3,
+        "tool": "rust",
+        "filing": "AAPL 10-Q",
+        "accession": "0000320193-26-000020",
+        "bytes": 1018320,
+        "parse_ms": 53.81,
+        "total_ms": 130,
+        "rss": 24805376
+      },
+      {
+        "pre_cpu": 480.9,
+        "run": 3,
+        "tool": "library",
+        "filing": "AAPL 10-Q",
+        "accession": "0000320193-26-000020",
+        "bytes": 1018320,
+        "parse_ms": 5443.15,
+        "total_ms": 5950,
+        "rss": 145948672
+      },
+      {
+        "pre_cpu": 498.9,
+        "run": 3,
+        "tool": "python",
+        "filing": "AAPL 10-Q",
+        "accession": "0000320193-26-000020",
+        "bytes": 1018320,
+        "parse_ms": 5508.22,
+        "total_ms": 6060,
+        "rss": 146276352
+      }
+    ]
+  },
+  "current_validation": {
+    "date_kst": "2026-12-18",
+    "key_sha256": "138b9c675a3da13a5685ac180a8b31aa3af374b5241b36e70623779a2cc9334b",
+    "edgr": {
+      "sections": {
+        "correct": 334,
+        "wrong": 10,
+        "missing": 0
+      },
+      "retained_pointer_sentences": {
+        "correct": 342,
+        "wrong": 2,
+        "missing": 0
+      },
+      "references": {
+        "correct": 32,
+        "wrong": 0,
+        "missing": 0
+      },
+      "figures": {
+        "correct": 938,
+        "wrong": 0,
+        "missing": 0
+      }
+    },
+    "pinned_filing_runs": {
+      "10-K": 205,
+      "10-Q": 56,
+      "20-F": 16
+    },
+    "pinned_item_statuses": {
+      "10-K": {
+        "ok": 994,
+        "check": 3,
+        "pointer": 28
+      },
+      "10-Q": {
+        "ok": 501,
+        "pointer": 36,
+        "missing": 79
+      },
+      "20-F": {
+        "pointer": 38,
+        "ok": 58
+      }
+    },
+    "count_scope": "Pinned development samples, not accuracy grades. 20-F counts six selected items (3D, 4, 5, 8, 11, 18). Form smoke checks: 40-F, 3 read / 3 missing in two filings (one unavailable exhibit index); 8-K, one primary document; S-1, two items in one filing."
+  },
+  "current_timing": {
+    "date_kst": "2026-12-18",
+    "host": "Apple M5 Pro, macOS",
+    "edgr_binary_sha256": "a9819826bb3f5944f27864129bdcc33a5a37404cf4df57ad8a9e4811e7ccc375",
+    "edgartools_version": "6.6.0",
+    "method": "Same three accession-pinned cached HTML files, three separate processes per file per reader. /usr/bin/time -l real and peak resident bytes; parse_ms excludes process startup. The corrected Python parser includes the separate extraction worker. Before every timed process the one-minute load was at most 2.8, aggregate sampled process CPU was at most 200%, and no sampled process exceeded 85%. No network reads in the timed runs.",
+    "samples": [
+      {
+        "pre_cpu": 66.8,
+        "pre_max_process_cpu": 13.8,
+        "pre_load_1m": 2.08,
+        "run": 1,
+        "tool": "rust",
+        "filing": "AAPL 10-K",
+        "accession": "0000320193-26-000026",
+        "bytes": 1650113,
+        "parse_ms": 23.36,
+        "total_ms": 30,
+        "rss": 42680320
+      },
+      {
+        "pre_cpu": 148.8,
+        "pre_max_process_cpu": 58.1,
+        "pre_load_1m": 2.08,
+        "run": 1,
+        "tool": "library",
+        "filing": "AAPL 10-K",
+        "accession": "0000320193-26-000026",
+        "bytes": 1650113,
+        "parse_ms": 1564.01,
+        "total_ms": 1650,
+        "rss": 175259648
+      },
+      {
+        "pre_cpu": 66.6,
+        "pre_max_process_cpu": 18.1,
+        "pre_load_1m": 2.08,
+        "run": 1,
+        "tool": "python",
+        "filing": "AAPL 10-K",
+        "accession": "0000320193-26-000026",
+        "bytes": 1650113,
+        "parse_ms": 1206.61,
+        "total_ms": 1280,
+        "rss": 177668096
+      },
+      {
+        "pre_cpu": 50.5,
+        "pre_max_process_cpu": 13.3,
+        "pre_load_1m": 2.08,
+        "run": 2,
+        "tool": "rust",
+        "filing": "AAPL 10-K",
+        "accession": "0000320193-26-000026",
+        "bytes": 1650113,
+        "parse_ms": 23.62,
+        "total_ms": 30,
+        "rss": 43335680
+      },
+      {
+        "pre_cpu": 50.5,
+        "pre_max_process_cpu": 13.3,
+        "pre_load_1m": 2.08,
+        "run": 2,
+        "tool": "library",
+        "filing": "AAPL 10-K",
+        "accession": "0000320193-26-000026",
+        "bytes": 1650113,
+        "parse_ms": 1119.27,
+        "total_ms": 1190,
+        "rss": 174833664
+      },
+      {
+        "pre_cpu": 60,
+        "pre_max_process_cpu": 13.7,
+        "pre_load_1m": 2.08,
+        "run": 2,
+        "tool": "python",
+        "filing": "AAPL 10-K",
+        "accession": "0000320193-26-000026",
+        "bytes": 1650113,
+        "parse_ms": 1215.82,
+        "total_ms": 1290,
+        "rss": 177602560
+      },
+      {
+        "pre_cpu": 53.8,
+        "pre_max_process_cpu": 14.3,
+        "pre_load_1m": 2.08,
+        "run": 3,
+        "tool": "rust",
+        "filing": "AAPL 10-K",
+        "accession": "0000320193-26-000026",
+        "bytes": 1650113,
+        "parse_ms": 23.45,
+        "total_ms": 30,
+        "rss": 43122688
+      },
+      {
+        "pre_cpu": 53.8,
+        "pre_max_process_cpu": 14.3,
+        "pre_load_1m": 2.08,
+        "run": 3,
+        "tool": "library",
+        "filing": "AAPL 10-K",
+        "accession": "0000320193-26-000026",
+        "bytes": 1650113,
+        "parse_ms": 1132.23,
+        "total_ms": 1210,
+        "rss": 174899200
+      },
+      {
+        "pre_cpu": 48.9,
+        "pre_max_process_cpu": 12.6,
+        "pre_load_1m": 2.08,
+        "run": 3,
+        "tool": "python",
+        "filing": "AAPL 10-K",
+        "accession": "0000320193-26-000026",
+        "bytes": 1650113,
+        "parse_ms": 1217.11,
+        "total_ms": 1290,
+        "rss": 177651712
+      },
+      {
+        "pre_cpu": 87.4,
+        "pre_max_process_cpu": 19.5,
+        "pre_load_1m": 1.99,
+        "run": 1,
+        "tool": "rust",
+        "filing": "MSFT 10-K",
+        "accession": "0001193125-26-323660",
+        "bytes": 8585611,
+        "parse_ms": 38.93,
+        "total_ms": 50,
+        "rss": 51183616
+      },
+      {
+        "pre_cpu": 87.4,
+        "pre_max_process_cpu": 19.5,
+        "pre_load_1m": 1.99,
+        "run": 1,
+        "tool": "library",
+        "filing": "MSFT 10-K",
+        "accession": "0001193125-26-323660",
+        "bytes": 8585611,
+        "parse_ms": 3328.6,
+        "total_ms": 3410,
+        "rss": 280887296
+      },
+      {
+        "pre_cpu": 59.8,
+        "pre_max_process_cpu": 19.3,
+        "pre_load_1m": 1.99,
+        "run": 1,
+        "tool": "python",
+        "filing": "MSFT 10-K",
+        "accession": "0001193125-26-323660",
+        "bytes": 8585611,
+        "parse_ms": 3435.02,
+        "total_ms": 3510,
+        "rss": 281640960
+      },
+      {
+        "pre_cpu": 75.8,
+        "pre_max_process_cpu": 20.1,
+        "pre_load_1m": 1.99,
+        "run": 2,
+        "tool": "rust",
+        "filing": "MSFT 10-K",
+        "accession": "0001193125-26-323660",
+        "bytes": 8585611,
+        "parse_ms": 39.18,
+        "total_ms": 50,
+        "rss": 51003392
+      },
+      {
+        "pre_cpu": 85,
+        "pre_max_process_cpu": 22.2,
+        "pre_load_1m": 1.99,
+        "run": 2,
+        "tool": "library",
+        "filing": "MSFT 10-K",
+        "accession": "0001193125-26-323660",
+        "bytes": 8585611,
+        "parse_ms": 3339.88,
+        "total_ms": 3430,
+        "rss": 281051136
+      },
+      {
+        "pre_cpu": 94.4,
+        "pre_max_process_cpu": 22.7,
+        "pre_load_1m": 1.99,
+        "run": 2,
+        "tool": "python",
+        "filing": "MSFT 10-K",
+        "accession": "0001193125-26-323660",
+        "bytes": 8585611,
+        "parse_ms": 3406.15,
+        "total_ms": 3480,
+        "rss": 281640960
+      },
+      {
+        "pre_cpu": 80.7,
+        "pre_max_process_cpu": 22.7,
+        "pre_load_1m": 1.99,
+        "run": 3,
+        "tool": "rust",
+        "filing": "MSFT 10-K",
+        "accession": "0001193125-26-323660",
+        "bytes": 8585611,
+        "parse_ms": 38.3,
+        "total_ms": 50,
+        "rss": 50692096
+      },
+      {
+        "pre_cpu": 79.1,
+        "pre_max_process_cpu": 22.7,
+        "pre_load_1m": 1.99,
+        "run": 3,
+        "tool": "library",
+        "filing": "MSFT 10-K",
+        "accession": "0001193125-26-323660",
+        "bytes": 8585611,
+        "parse_ms": 3337.47,
+        "total_ms": 3420,
+        "rss": 281051136
+      },
+      {
+        "pre_cpu": 76.1,
+        "pre_max_process_cpu": 23.3,
+        "pre_load_1m": 1.99,
+        "run": 3,
+        "tool": "python",
+        "filing": "MSFT 10-K",
+        "accession": "0001193125-26-323660",
+        "bytes": 8585611,
+        "parse_ms": 3416.48,
+        "total_ms": 3490,
+        "rss": 281772032
+      },
+      {
+        "pre_cpu": 83.6,
+        "pre_max_process_cpu": 21.2,
+        "pre_load_1m": 1.99,
+        "run": 1,
+        "tool": "rust",
+        "filing": "AAPL 10-Q",
+        "accession": "0000320193-26-000020",
+        "bytes": 1018320,
+        "parse_ms": 9.88,
+        "total_ms": 20,
+        "rss": 26247168
+      },
+      {
+        "pre_cpu": 83.6,
+        "pre_max_process_cpu": 21.2,
+        "pre_load_1m": 1.99,
+        "run": 1,
+        "tool": "library",
+        "filing": "AAPL 10-Q",
+        "accession": "0000320193-26-000020",
+        "bytes": 1018320,
+        "parse_ms": 795.34,
+        "total_ms": 850,
+        "rss": 146161664
+      },
+      {
+        "pre_cpu": 55.4,
+        "pre_max_process_cpu": 13.2,
+        "pre_load_1m": 1.99,
+        "run": 1,
+        "tool": "python",
+        "filing": "AAPL 10-Q",
+        "accession": "0000320193-26-000020",
+        "bytes": 1018320,
+        "parse_ms": 857.97,
+        "total_ms": 930,
+        "rss": 146800640
+      },
+      {
+        "pre_cpu": 61.8,
+        "pre_max_process_cpu": 13.6,
+        "pre_load_1m": 1.99,
+        "run": 2,
+        "tool": "rust",
+        "filing": "AAPL 10-Q",
+        "accession": "0000320193-26-000020",
+        "bytes": 1018320,
+        "parse_ms": 9.74,
+        "total_ms": 20,
+        "rss": 26787840
+      },
+      {
+        "pre_cpu": 61.5,
+        "pre_max_process_cpu": 13.6,
+        "pre_load_1m": 1.99,
+        "run": 2,
+        "tool": "library",
+        "filing": "AAPL 10-Q",
+        "accession": "0000320193-26-000020",
+        "bytes": 1018320,
+        "parse_ms": 784.16,
+        "total_ms": 840,
+        "rss": 146374656
+      },
+      {
+        "pre_cpu": 44.7,
+        "pre_max_process_cpu": 12.6,
+        "pre_load_1m": 1.99,
+        "run": 2,
+        "tool": "python",
+        "filing": "AAPL 10-Q",
+        "accession": "0000320193-26-000020",
+        "bytes": 1018320,
+        "parse_ms": 864.15,
+        "total_ms": 930,
+        "rss": 146898944
+      },
+      {
+        "pre_cpu": 62.1,
+        "pre_max_process_cpu": 17.3,
+        "pre_load_1m": 1.91,
+        "run": 3,
+        "tool": "rust",
+        "filing": "AAPL 10-Q",
+        "accession": "0000320193-26-000020",
+        "bytes": 1018320,
+        "parse_ms": 9.56,
+        "total_ms": 20,
+        "rss": 26329088
+      },
+      {
+        "pre_cpu": 59.6,
+        "pre_max_process_cpu": 16.2,
+        "pre_load_1m": 1.91,
+        "run": 3,
+        "tool": "library",
+        "filing": "AAPL 10-Q",
+        "accession": "0000320193-26-000020",
+        "bytes": 1018320,
+        "parse_ms": 781.86,
+        "total_ms": 840,
+        "rss": 146341888
+      },
+      {
+        "pre_cpu": 44.9,
+        "pre_max_process_cpu": 12.7,
+        "pre_load_1m": 1.91,
+        "run": 3,
+        "tool": "python",
+        "filing": "AAPL 10-Q",
+        "accession": "0000320193-26-000020",
+        "bytes": 1018320,
+        "parse_ms": 853.46,
+        "total_ms": 920,
+        "rss": 147079168
+      }
+    ]
+  },
+  "quiet_timing": {
+    "date_kst": "2026-12-17",
+    "host": "M5 Pro",
+    "edgr_binary_sha256": "9ff74b9f5018f3de30ba45e9b8e585f6e204e0bf9c7c43d1dbfdf9ec458eaa51",
+    "edgartools_version": "6.6.0",
+    "method": "Three separate processes per cached accession and reader, using the existing reader entry points and caches. /usr/bin/time -l real and peak resident bytes; parse timer excludes process startup and the corrected Python parse includes its worker launch. Raw HTML cached and derived section cache bypassed. One-minute load was checked before and after every sample and stayed below 4 at those checks.",
+    "samples": [
+      {
+        "load_start": 3.35,
+        "load_end": 3.35,
+        "pre_cpu": 182.8,
+        "run": 1,
+        "tool": "rust",
+        "filing": "AAPL 10-K",
+        "accession": "0000320193-26-000026",
+        "bytes": 1650113,
+        "parse_ms": 9.73,
+        "total_ms": 130,
+        "rss": 25559040
+      },
+      {
+        "load_start": 3.35,
+        "load_end": 3.35,
+        "pre_cpu": 210.7,
+        "run": 1,
+        "tool": "library",
+        "filing": "AAPL 10-K",
+        "accession": "0000320193-26-000026",
+        "bytes": 1650113,
+        "parse_ms": 1788.04,
+        "total_ms": 1870,
+        "rss": 174915584
+      },
+      {
+        "load_start": 3.35,
+        "load_end": 3.35,
+        "pre_cpu": 111,
+        "run": 1,
+        "tool": "python",
+        "filing": "AAPL 10-K",
+        "accession": "0000320193-26-000026",
+        "bytes": 1650113,
+        "parse_ms": 1286.63,
+        "total_ms": 1400,
+        "rss": 177930240
+      },
+      {
+        "load_start": 3.35,
+        "load_end": 3.35,
+        "pre_cpu": 101.7,
+        "run": 2,
+        "tool": "rust",
+        "filing": "AAPL 10-K",
+        "accession": "0000320193-26-000026",
+        "bytes": 1650113,
+        "parse_ms": 9.23,
+        "total_ms": 20,
+        "rss": 25362432
+      },
+      {
+        "load_start": 3.35,
+        "load_end": 3.4,
+        "pre_cpu": 101.3,
+        "run": 2,
+        "tool": "library",
+        "filing": "AAPL 10-K",
+        "accession": "0000320193-26-000026",
+        "bytes": 1650113,
+        "parse_ms": 1184.65,
+        "total_ms": 1270,
+        "rss": 174981120
+      },
+      {
+        "load_start": 3.4,
+        "load_end": 3.4,
+        "pre_cpu": 94.2,
+        "run": 2,
+        "tool": "python",
+        "filing": "AAPL 10-K",
+        "accession": "0000320193-26-000026",
+        "bytes": 1650113,
+        "parse_ms": 1278.09,
+        "total_ms": 1360,
+        "rss": 177520640
+      },
+      {
+        "load_start": 3.4,
+        "load_end": 3.4,
+        "pre_cpu": 87.1,
+        "run": 3,
+        "tool": "rust",
+        "filing": "AAPL 10-K",
+        "accession": "0000320193-26-000026",
+        "bytes": 1650113,
+        "parse_ms": 9.17,
+        "total_ms": 20,
+        "rss": 25526272
+      },
+      {
+        "load_start": 3.4,
+        "load_end": 3.4,
+        "pre_cpu": 87.1,
+        "run": 3,
+        "tool": "library",
+        "filing": "AAPL 10-K",
+        "accession": "0000320193-26-000026",
+        "bytes": 1650113,
+        "parse_ms": 1182.48,
+        "total_ms": 1270,
+        "rss": 175144960
+      },
+      {
+        "load_start": 3.4,
+        "load_end": 3.4,
+        "pre_cpu": 95.7,
+        "run": 3,
+        "tool": "python",
+        "filing": "AAPL 10-K",
+        "accession": "0000320193-26-000026",
+        "bytes": 1650113,
+        "parse_ms": 1301.81,
+        "total_ms": 1390,
+        "rss": 177635328
+      },
+      {
+        "load_start": 3.4,
+        "load_end": 3.4,
+        "pre_cpu": 114,
+        "run": 1,
+        "tool": "rust",
+        "filing": "MSFT 10-K",
+        "accession": "0001193125-26-323660",
+        "bytes": 8585611,
+        "parse_ms": 25.62,
+        "total_ms": 30,
+        "rss": 33406976
+      },
+      {
+        "load_start": 3.4,
+        "load_end": 3.45,
+        "pre_cpu": 111.8,
+        "run": 1,
+        "tool": "library",
+        "filing": "MSFT 10-K",
+        "accession": "0001193125-26-323660",
+        "bytes": 8585611,
+        "parse_ms": 3545.7,
+        "total_ms": 3640,
+        "rss": 280805376
+      },
+      {
+        "load_start": 3.45,
+        "load_end": 3.49,
+        "pre_cpu": 103.2,
+        "run": 1,
+        "tool": "python",
+        "filing": "MSFT 10-K",
+        "accession": "0001193125-26-323660",
+        "bytes": 8585611,
+        "parse_ms": 3645.13,
+        "total_ms": 3730,
+        "rss": 282066944
+      },
+      {
+        "load_start": 3.49,
+        "load_end": 3.49,
+        "pre_cpu": 86,
+        "run": 2,
+        "tool": "rust",
+        "filing": "MSFT 10-K",
+        "accession": "0001193125-26-323660",
+        "bytes": 8585611,
+        "parse_ms": 24.41,
+        "total_ms": 30,
+        "rss": 33456128
+      },
+      {
+        "load_start": 3.49,
+        "load_end": 3.37,
+        "pre_cpu": 86,
+        "run": 2,
+        "tool": "library",
+        "filing": "MSFT 10-K",
+        "accession": "0001193125-26-323660",
+        "bytes": 8585611,
+        "parse_ms": 3471.94,
+        "total_ms": 3560,
+        "rss": 281182208
+      },
+      {
+        "load_start": 3.37,
+        "load_end": 3.37,
+        "pre_cpu": 90.5,
+        "run": 2,
+        "tool": "python",
+        "filing": "MSFT 10-K",
+        "accession": "0001193125-26-323660",
+        "bytes": 8585611,
+        "parse_ms": 3590.98,
+        "total_ms": 3690,
+        "rss": 281493504
+      },
+      {
+        "load_start": 3.37,
+        "load_end": 3.37,
+        "pre_cpu": 150.4,
+        "run": 3,
+        "tool": "rust",
+        "filing": "MSFT 10-K",
+        "accession": "0001193125-26-323660",
+        "bytes": 8585611,
+        "parse_ms": 23.96,
+        "total_ms": 30,
+        "rss": 33456128
+      },
+      {
+        "load_start": 3.37,
+        "load_end": 3.26,
+        "pre_cpu": 150.4,
+        "run": 3,
+        "tool": "library",
+        "filing": "MSFT 10-K",
+        "accession": "0001193125-26-323660",
+        "bytes": 8585611,
+        "parse_ms": 3489.37,
+        "total_ms": 3580,
+        "rss": 280903680
+      },
+      {
+        "load_start": 3.26,
+        "load_end": 3.16,
+        "pre_cpu": 85.9,
+        "run": 3,
+        "tool": "python",
+        "filing": "MSFT 10-K",
+        "accession": "0001193125-26-323660",
+        "bytes": 8585611,
+        "parse_ms": 3532.45,
+        "total_ms": 3620,
+        "rss": 281362432
+      },
+      {
+        "load_start": 3.16,
+        "load_end": 3.16,
+        "pre_cpu": 100.3,
+        "run": 1,
+        "tool": "rust",
+        "filing": "AAPL 10-Q",
+        "accession": "0000320193-26-000020",
+        "bytes": 1018320,
+        "parse_ms": 7.85,
+        "total_ms": 20,
+        "rss": 25067520
+      },
+      {
+        "load_start": 3.16,
+        "load_end": 3.16,
+        "pre_cpu": 100.4,
+        "run": 1,
+        "tool": "library",
+        "filing": "AAPL 10-Q",
+        "accession": "0000320193-26-000020",
+        "bytes": 1018320,
+        "parse_ms": 829.08,
+        "total_ms": 890,
+        "rss": 146456576
+      },
+      {
+        "load_start": 3.16,
+        "load_end": 3.16,
+        "pre_cpu": 117.9,
+        "run": 1,
+        "tool": "python",
+        "filing": "AAPL 10-Q",
+        "accession": "0000320193-26-000020",
+        "bytes": 1018320,
+        "parse_ms": 945.78,
+        "total_ms": 1030,
+        "rss": 147030016
+      },
+      {
+        "load_start": 3.16,
+        "load_end": 3.16,
+        "pre_cpu": 244,
+        "run": 2,
+        "tool": "rust",
+        "filing": "AAPL 10-Q",
+        "accession": "0000320193-26-000020",
+        "bytes": 1018320,
+        "parse_ms": 7.92,
+        "total_ms": 10,
+        "rss": 24854528
+      },
+      {
+        "load_start": 3.16,
+        "load_end": 3.55,
+        "pre_cpu": 252.9,
+        "run": 2,
+        "tool": "library",
+        "filing": "AAPL 10-Q",
+        "accession": "0000320193-26-000020",
+        "bytes": 1018320,
+        "parse_ms": 981.78,
+        "total_ms": 1070,
+        "rss": 146587648
+      },
+      {
+        "load_start": 3.55,
+        "load_end": 3.55,
+        "pre_cpu": 327.7,
+        "run": 2,
+        "tool": "python",
+        "filing": "AAPL 10-Q",
+        "accession": "0000320193-26-000020",
+        "bytes": 1018320,
+        "parse_ms": 1133.46,
+        "total_ms": 1250,
+        "rss": 147505152
+      },
+      {
+        "load_start": 3.55,
+        "load_end": 3.55,
+        "pre_cpu": 148.4,
+        "run": 3,
+        "tool": "rust",
+        "filing": "AAPL 10-Q",
+        "accession": "0000320193-26-000020",
+        "bytes": 1018320,
+        "parse_ms": 8.93,
+        "total_ms": 20,
+        "rss": 25198592
+      },
+      {
+        "load_start": 3.55,
+        "load_end": 3.55,
+        "pre_cpu": 156.5,
+        "run": 3,
+        "tool": "library",
+        "filing": "AAPL 10-Q",
+        "accession": "0000320193-26-000020",
+        "bytes": 1018320,
+        "parse_ms": 875.73,
+        "total_ms": 940,
+        "rss": 146341888
+      },
+      {
+        "load_start": 3.55,
+        "load_end": 3.55,
+        "pre_cpu": 147.3,
+        "run": 3,
+        "tool": "python",
+        "filing": "AAPL 10-Q",
+        "accession": "0000320193-26-000020",
+        "bytes": 1018320,
+        "parse_ms": 901.46,
+        "total_ms": 990,
+        "rss": 146980864
+      }
+    ]
+  }
+}

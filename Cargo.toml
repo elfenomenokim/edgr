@@ -1,0 +1,27 @@
+[workspace]
+
+[package]
+name = "edgr"
+version = "0.1.0"
+edition = "2024"
+description = "A command-line reader for SEC filings and financial statements with source accessions."
+license = "MIT"
+repository = "https://github.com/elfenomenokim/edgr"
+readme = "README.md"
+categories = ["command-line-utilities", "finance"]
+keywords = ["sec", "edgar", "xbrl", "filings", "mcp"]
+exclude = ["docs/demo/", "docs/social.png", "tools/"]
+
+[dependencies]
+anyhow = "1"
+chrono = "0.4"
+clap = { version = "4", features = ["derive"] }
+html-escape = "0.2"
+httpdate = "1"
+memchr = "2"
+regex = "1"
+roxmltree = "0.21"
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip", "arbitrary_precision"] }
+tempfile = "3"
+ureq = "3"
+url = "2"
