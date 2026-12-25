@@ -2,9 +2,9 @@
 
 [package]
 name = "edgr"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
-description = "A command-line reader for SEC filings and financial statements with source accessions."
+description = "Command-line tool and MCP server for SEC EDGAR: read 10-K, 10-Q and 8-K text, financial statements, insider trades and 13F holdings as JSON, each with its accession number"
 license = "MIT"
 repository = "https://github.com/elfenomenokim/edgr"
 readme = "README.md"

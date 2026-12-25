@@ -6,8 +6,8 @@
    If unavailable, direct the user to https://rustup.rs/.
 2. From the checkout, run `cargo install --locked --path .`. Check that
    Cargo's bin directory is on PATH and run `edgr --version`.
-3. Ask the user to set SEC_USER_AGENT locally with an organization name
-   and a valid contact email. Do not ask them to paste it in a message.
+3. Ask the user to set SEC_USER_AGENT locally with their name or organization
+   and a valid contact email, in ASCII letters. Do not ask them to paste it in a message.
 4. Run `edgr map AAPL --fields ticker,cik,status`. Expect status "ok" and
    CIK "0000320193". Use `--offline` only after caching the data.
 5. For a stale-cache warning, refresh the relevant input. For a rate limit,

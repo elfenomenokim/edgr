@@ -1,6 +1,6 @@
 {
   "repo": "edgr",
-  "description": "A command-line reader for SEC filings and financial statements with source accessions.",
+  "description": "Command-line tool and MCP server for SEC EDGAR: read 10-K, 10-Q and 8-K text, financial statements, insider trades and 13F holdings as JSON, each with its accession number.",
   "topics": [
     "sec",
     "edgar",
@@ -37,6 +37,10 @@
     "docs/social.json",
     "docs/social.png",
     "docs/bench/results.json",
+    "docs/commands.md",
+    "docs/comparison.md",
+    "docs/ko/commands.md",
+    "docs/ko/comparison.md",
     "src/archive.rs",
     "src/canada.rs",
     "src/company.rs",

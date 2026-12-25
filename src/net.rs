@@ -91,7 +91,7 @@ impl Sec {
             .unwrap_or_default();
         ensure!(
             ua.contains('@') && ua.is_ascii() && !ua.chars().any(char::is_control),
-            "set SEC_USER_AGENT to an organization name and contact email before connecting to the SEC"
+            "set SEC_USER_AGENT to your name or organization and a contact email, in plain English (ASCII) letters, before connecting to the SEC"
         );
         let clock = self.state.join("next-request");
         for attempt in 0..4 {

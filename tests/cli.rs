@@ -35,6 +35,22 @@ fn missing_identity_is_actionable() {
     );
 }
 #[test]
+fn a_non_ascii_identity_is_told_to_use_ascii() {
+    let d = tempfile::tempdir().unwrap();
+    let p = Command::new(env!("CARGO_BIN_EXE_edgr"))
+        .env("EDGR_CACHE_DIR", d.path())
+        .env("EDGR_STATE_DIR", d.path())
+        .env("HOME", d.path())
+        .env("SEC_USER_AGENT", "홍길동 name@example.com")
+        .args(["map", "TEST"])
+        .output()
+        .unwrap();
+    let v: V = serde_json::from_slice(&p.stdout).unwrap();
+    assert_eq!(v["ok"], false);
+    let message = v["error"]["message"].as_str().unwrap();
+    assert!(message.contains("ASCII"), "{message}");
+}
+#[test]
 fn primary_links_are_not_section_text() {
     let dir = tempfile::tempdir().unwrap();
     let path = dir.path().join("sample.htm");

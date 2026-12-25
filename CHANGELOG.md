@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.1 - 2026-12-26
+
+### Changed
+
+- New, shorter README in English and Korean. Commands, coverage, limits, comparison and measurements moved to `docs/`.
+
+### Fixed
+
+- The message for a missing or unusable `SEC_USER_AGENT` says to write it in plain English (ASCII) letters; a Korean name was refused without saying why.
+
 ## 0.1.0 - 2026-12-18
 
 ### Added

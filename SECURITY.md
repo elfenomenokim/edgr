@@ -2,8 +2,7 @@
 
 ## Supported versions
 
-Use the main branch until the first release. After that, only the latest
-release receives security fixes.
+Only the latest release receives security fixes.
 
 ## Reporting a problem
 
